@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow task management application">
+    <title>TaskFlow | Task Management</title>
+    <link rel="stylesheet" href="css/style.css">
+   
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <h2 class="logo">✦ TaskFlow</h2>
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#tasks" class="nav-link">☷ All Tasks</a>
+            <a href="#tasks" class="nav-link" data-filter="Completed">✓ Completed</a>
+            <a href="#tasks" class="nav-link" data-filter="Pending">◷ Pending</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">TF</div>
+                <div>
+                    <strong>My Workspace</strong>
+                    <small>Personal account</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="header">
+            <div>
+                <p class="eyebrow">YOUR WORKSPACE</p>
+                <h1>Dashboard</h1>
+                <p class="subtitle">Organize your work and achieve your goals.</p>
+            </div>
+
+            <button class="primary-btn" id="addTaskBtn">
+                + Add New Task
+            </button>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <p class="eyebrow light">LET'S GET THINGS DONE</p>
+                <h2>Make today productive!</h2>
+                <p>Stay focused, manage your priorities and track your progress.</p>
+            </div>
+            <div class="banner-icon">✦</div>
+        </section>
+
+        <section class="stats-container">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Tasks</span>
+                    <span class="stat-icon purple">☷</span>
+                </div>
+                <h2 id="totalTasks">0</h2>
+                <small>All your tasks</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2 id="completedTasks">0</h2>
+                <small>Finished tasks</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>In Progress</span>
+                    <span class="stat-icon blue">↻</span>
+                </div>
+                <h2 id="inProgressTasks">0</h2>
+                <small>Currently working</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <span class="stat-icon orange">◷</span>
+                </div>
+                <h2 id="pendingTasks">0</h2>
+                <small>Waiting to start</small>
+            </article>
+
+        </section>
+
+        <section class="progress-section">
+            <div class="progress-heading">
+                <div>
+                    <h3>Overall Progress</h3>
+                    <p>Track your task completion.</p>
+                </div>
+                <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </section>
+
+        <section class="task-section" id="tasks">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Manage all your activities in one place.</p>
+                </div>
+                <span id="taskCount" class="count-label">0 tasks</span>
+            </div>
+
+            <div class="task-controls">
+                <input type="search" id="searchInput"
+                    placeholder="Search tasks..." aria-label="Search tasks">
+
+                <select id="filterStatus" aria-label="Filter by status">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <select id="filterPriority" aria-label="Filter by priority">
+                    <option value="all">All Priorities</option>
+                    <option value="High">High Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <select id="sortTasks" aria-label="Sort tasks">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="deadline">Deadline</option>
+                    <option value="priority">Highest Priority</option>
+                    <option value="alphabetical">Alphabetical</option>
+                </select>
+            </div>
+
+            <form id="taskForm" class="task-form" hidden>
+
+                <div class="form-heading">
+                    <div>
+                        <h3 id="formTitle">Create New Task</h3>
+                        <p>Enter the details of your task.</p>
+                    </div>
+                    <button type="button" class="close-btn" id="cancelTaskBtn">✕</button>
+                </div>
+
+                <input type="hidden" id="taskId">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle"
+                            placeholder="Enter task title" maxlength="100" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="taskDescription">Description *</label>
+                        <textarea id="taskDescription"
+                            placeholder="Describe your task" maxlength="500" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskPriority">Priority *</label>
+                        <select id="taskPriority" required>
+                            <option value="">Select priority</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDeadline">Deadline *</label>
+                        <input type="date" id="taskDeadline" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskStatus">Status</label>
+                        <select id="taskStatus">
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p id="formError" class="form-error" role="alert"></p>
+
+                <div class="form-buttons">
+                    <button type="submit" class="primary-btn" id="saveTaskBtn">
+                        Save Task
+                    </button>
+                    <button type="button" class="secondary-btn" id="resetFormBtn">
+                        Reset
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="taskList" class="task-list"></div>
+
+            <div id="emptyMessage" class="empty-message" hidden>
+                <div class="empty-icon">☷</div>
+                <h3>No tasks found</h3>
+                <p>Try another search or create a new task.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>TaskFlow © 2026 | Stay organized. Stay productive.</p>
+        </footer>
+
+    </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./js/data.js"></script>
+<script src="./js/functions.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
